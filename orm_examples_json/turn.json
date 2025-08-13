@@ -1,0 +1,30 @@
+{
+  "table_name": "callstat-turn",
+  "columns": [
+    {"name": "id", "type": "String", "nullable": false},
+    {"name": "call_id", "type": "String", "nullable": true},
+    {"name": "group_id", "type": "String", "nullable": true},
+    {"name": "group_idx", "type": "Integer", "nullable": true},
+    {"name": "turn_idx", "type": "Integer", "nullable": false},
+    {"name": "role", "type": "String", "nullable": false},
+    {"name": "utterance", "type": "Text", "nullable": false},
+    {"name": "started_at", "type": "DateTime", "nullable": false},
+    {"name": "ended_at", "type": "DateTime", "nullable": false},
+    {"name": "duration_ms", "type": "Integer", "nullable": false},
+    {"name": "act", "type": "String", "nullable": true},
+    {"name": "intent", "type": "String", "nullable": true},
+    {"name": "created_at", "type": "DateTime", "nullable": true, "default": "datetime.utcnow"}
+  ],
+  "constraints": [
+    {"type": "primary_key", "columns": ["id"]},
+    {"type": "foreign_key", "columns": ["call_id"], "references": {"table": "callstat-call", "columns": ["call_id"]}, "ondelete": "CASCADE"},
+    {"type": "foreign_key", "columns": ["group_id"], "references": {"table": "callstat-group", "columns": ["id"]}, "ondelete": "CASCADE"}
+  ],
+  "relationships": [
+    {"name": "call", "target_table": "Call", "relation_type": "many_to_one", "back_populates": "turns", "cascade": "", "foreign_keys": [], "remote_side": [], "post_update": false},
+    {"name": "group", "target_table": "Group", "relation_type": "many_to_one", "back_populates": "turns", "cascade": "", "foreign_keys": [], "remote_side": [], "post_update": false},
+    {"name": "keyword", "target_table": "Keyword", "relation_type": "one_to_many", "back_populates": "turns", "cascade": "all, delete-orphan", "foreign_keys": [], "remote_side": [], "post_update": false},
+    {"name": "slots", "target_table": "Slot", "relation_type": "one_to_many", "back_populates": "turns", "cascade": "all, delete-orphan", "foreign_keys": [], "remote_side": [], "post_update": false}
+  ],
+  "description": ""
+} 

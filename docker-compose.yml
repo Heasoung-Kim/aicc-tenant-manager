@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: tenant-management-app
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "31020:31020"
+    volumes:
+      - .:/app

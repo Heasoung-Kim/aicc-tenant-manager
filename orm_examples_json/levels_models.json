@@ -1,0 +1,50 @@
+{
+  "table_name": "depth_levels",
+  "columns": [
+    {"name": "id", "type": "String", "nullable": false},
+    {"name": "name", "type": "String", "nullable": false},
+    {"name": "description", "type": "Text", "nullable": true},
+    {"name": "parent_id", "type": "String", "nullable": true},
+    {"name": "root_id", "type": "String", "nullable": true},
+    {"name": "created_at", "type": "DateTime", "nullable": false, "default": "func.now()"},
+    {"name": "updated_at", "type": "DateTime", "nullable": false, "default": "func.now()"}
+  ],
+  "constraints": [
+    {"type": "primary_key", "columns": ["id"]},
+    {"type": "foreign_key", "columns": ["parent_id"], "references": {"table": "depth_levels", "columns": ["id"]}, "ondelete": "CASCADE"},
+    {"type": "foreign_key", "columns": ["root_id"], "references": {"table": "depth_levels", "columns": ["id"]}, "ondelete": "CASCADE"}
+  ],
+  "relationships": [
+    {
+      "name": "parent",
+      "target_table": "DepthLevel",
+      "relation_type": "many_to_one",
+      "back_populates": "children",
+      "cascade": "",
+      "foreign_keys": ["parent_id"],
+      "remote_side": ["id"],
+      "post_update": false
+    },
+    {
+      "name": "children",
+      "target_table": "DepthLevel",
+      "relation_type": "one_to_many",
+      "back_populates": "parent",
+      "cascade": "all, delete-orphan",
+      "foreign_keys": ["parent_id"],
+      "remote_side": ["id"],
+      "post_update": false
+    },
+    {
+      "name": "root",
+      "target_table": "DepthLevel",
+      "relation_type": "many_to_one",
+      "back_populates": "",
+      "cascade": "",
+      "foreign_keys": ["root_id"],
+      "remote_side": ["id"],
+      "post_update": true
+    }
+  ],
+  "description": ""
+} 

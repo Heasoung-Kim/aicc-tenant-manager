@@ -1,0 +1,26 @@
+{
+  "table_name": "callstat-slot",
+  "columns": [
+    {"name": "id", "type": "String", "nullable": false},
+    {"name": "call_id", "type": "String", "nullable": true},
+    {"name": "group_id", "type": "String", "nullable": true},
+    {"name": "turn_id", "type": "String", "nullable": true},
+    {"name": "group_idx", "type": "Integer", "nullable": true},
+    {"name": "turn_idx", "type": "Integer", "nullable": true},
+    {"name": "slot_type", "type": "String", "nullable": false},
+    {"name": "slot_value", "type": "String", "nullable": false},
+    {"name": "created_at", "type": "DateTime", "nullable": true, "default": "datetime.utcnow"}
+  ],
+  "constraints": [
+    {"type": "primary_key", "columns": ["id"]},
+    {"type": "foreign_key", "columns": ["call_id"], "references": {"table": "callstat-call", "columns": ["call_id"]}, "ondelete": "CASCADE"},
+    {"type": "foreign_key", "columns": ["group_id"], "references": {"table": "callstat-group", "columns": ["id"]}, "ondelete": "CASCADE"},
+    {"type": "foreign_key", "columns": ["turn_id"], "references": {"table": "callstat-turn", "columns": ["id"]}, "ondelete": "CASCADE"}
+  ],
+  "relationships": [
+    {"name": "call", "target_table": "Call", "relation_type": "many_to_one", "back_populates": "slots", "cascade": "", "foreign_keys": [], "remote_side": [], "post_update": false},
+    {"name": "group", "target_table": "Group", "relation_type": "many_to_one", "back_populates": "slots", "cascade": "", "foreign_keys": [], "remote_side": [], "post_update": false},
+    {"name": "turns", "target_table": "Turn", "relation_type": "one_to_many", "back_populates": "slots", "cascade": "", "foreign_keys": [], "remote_side": [], "post_update": false}
+  ],
+  "description": ""
+} 
